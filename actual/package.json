@@ -6,6 +6,6 @@
     "sync": "node sync.mjs"
   },
   "dependencies": {
-    "@actual-app/api": "26.9.0"
+    "@actual-app/api": "26.12.0"
   }
 }
