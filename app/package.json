@@ -20,8 +20,8 @@
     "e2e": "npm run e2e --workspace @finos/frontend"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.14",
-    "jsdom": "27.4.0",
+    "@biomejs/biome": "2.6.11",
+    "jsdom": "31.3.0",
     "typescript": "7.0.2"
   }
 }

@@ -12,17 +12,17 @@
     "build": "node esbuild.mjs"
   },
   "dependencies": {
-    "@actual-app/api": "26.9.0",
+    "@actual-app/api": "26.12.0",
     "@finos/shared": "*",
-    "fastify": "5.12.6",
+    "fastify": "5.12.10",
     "fastify-type-provider-zod": "7.0.0",
-    "zod": "4.6.6"
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^22.19.0",
+    "@types/node": "^26.6.12",
     "esbuild": "0.28.2",
-    "fast-check": "4.10.2",
-    "tsx": "4.23.15",
+    "fast-check": "4.11.0",
+    "tsx": "4.23.16",
     "vitest": "5.1.2"
   }
 }
