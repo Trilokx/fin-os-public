@@ -1,0 +1,27 @@
+{
+  "name": "financieel-os-app",
+  "private": true,
+  "type": "module",
+  "description": "FinOS: de app (frontend, server en gedeelde schema's). Zie docs/DEVELOPMENT.md.",
+  "workspaces": [
+    "shared",
+    "server",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "e2e": "npm run e2e --workspace @finos/frontend"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.14",
+    "jsdom": "27.4.0",
+    "typescript": "7.0.2"
+  }
+}

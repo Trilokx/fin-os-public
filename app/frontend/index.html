@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FinOS</title>
+    <meta name="description" content="Je geld in één oogopslag." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#100f0c" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // Thema en privacystand vóór de eerste weergave zetten, zodat er niets flitst.
+      (() => {
+        let thema = null;
+        let privacy = null;
+        try {
+          thema = localStorage.getItem('finos-thema');
+          privacy = localStorage.getItem('finos-privacy');
+        } catch {
+          // Opslag geblokkeerd: dan gelden de standaardinstellingen.
+        }
+        if (thema !== 'light' && thema !== 'dark') {
+          thema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = thema;
+        // Systeemkleuren (voor het laadbericht hieronder) volgen ook dit thema.
+        document.documentElement.style.colorScheme = thema;
+        if (privacy === '1') document.documentElement.dataset.privacy = 'aan';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Staat er tot de app start; React vervangt het. Blijft het staan, dan legt het uit wat er misging
+           in plaats van een leeg scherm te tonen. -->
+      <p
+        id="laden"
+        style="margin: 0; padding: 32px; font: 15px/1.5 system-ui, sans-serif; color: CanvasText; background: Canvas"
+      >
+        FinOS wordt geladen…
+      </p>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      setTimeout(() => {
+        const laden = document.getElementById('laden');
+        if (laden) {
+          laden.textContent =
+            'De app kon niet worden geladen. Ververs de pagina met Ctrl+Shift+R. Lukt dat niet, dan is de nieuwe versie niet goed uitgerold: draai bash mac/finos.sh bouw.';
+        }
+      }, 8000);
+    </script>
+  </body>
+</html>

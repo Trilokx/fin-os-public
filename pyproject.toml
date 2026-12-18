@@ -1,0 +1,20 @@
+[project]
+name = "finos"
+version = "0.1.0"
+description = "FinOS: controles, keten en het werkboek (deterministische verwerking van bankexports)"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.0", "openpyxl>=3.1", "PyJWT>=2.8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

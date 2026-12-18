@@ -1,0 +1,149 @@
+/* ══ Ontwerptokens ══════════════════════════════════════════════════════════
+   Licht is de basis; donker staat onder [data-theme="dark"]. De kleuren van
+   grafieken zijn gevalideerd op kleurenblindheid en contrast (zie
+   docs/ARCHITECTURE.md, design system). Merkkleur is inkt; oranje komt
+   alleen voor als uitgavenkleur en in het logo.
+
+   Naamgeving: --ink* is tekst, --line* zijn randen, --in/--out/--series zijn
+   betekeniskleuren, --c1..4 en --n1..4 zijn reeksen (blauw en neutraal),
+   --t0..7 zijn tinten voor initialen en categorieën. */
+:root {
+  color-scheme: light;
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --bg: #f4f2ec;
+  --surface: #ffffff;
+  --surface-2: #faf8f3;
+  --hover: rgba(30, 24, 12, 0.05);
+  --hover-2: rgba(30, 24, 12, 0.085);
+  --line: rgba(30, 24, 12, 0.09);
+  --line-strong: rgba(30, 24, 12, 0.17);
+
+  --ink: #17130e;
+  --ink-2: #4d483f;
+  --ink-3: #6f695f;
+
+  --in: #1baf7a;
+  --in-ink: #0b7551;
+  --in-wash: rgba(27, 175, 122, 0.13);
+  --out: #eb6834;
+  --out-ink: #b1451a;
+  --out-wash: rgba(235, 104, 52, 0.13);
+  --series: #2a78d6;
+  --series-wash: rgba(42, 120, 214, 0.12);
+  --warn: #eda100;
+  --warn-ink: #7a4f00;
+  --warn-wash: rgba(237, 161, 0, 0.17);
+
+  --grid: #ece8df;
+  --axis: #d9d4c9;
+  --c1: #2a78d6;
+  --c2: #6da7ec;
+  --c3: #9ec5f4;
+  --c4: #cde2fb;
+  --n1: #57524a;
+  --n2: #8a857a;
+  --n3: #b7b2a7;
+  --n4: #d9d4c9;
+  /* Categorische reeks voor verdelingen (Rapporten), vaste volgorde, gevalideerd met
+     validate_palette.js op #ffffff: alle harde checks slagen; aqua, geel en magenta
+     halen geen 3:1, dus altijd legenda en tabelweergave erbij. */
+  --k1: #2a78d6;
+  --k2: #eb6834;
+  --k3: #1baf7a;
+  --k4: #eda100;
+  --k5: #e87ba4;
+  --k6: #008300;
+  --k7: #4a3aa7;
+
+  --sh-1: 0 1px 2px rgba(30, 24, 12, 0.04);
+  --sh-2: 0 1px 2px rgba(30, 24, 12, 0.05), 0 14px 34px -18px rgba(30, 24, 12, 0.18);
+  --sh-pop: 0 24px 64px -16px rgba(30, 24, 12, 0.32), 0 0 0 1px rgba(30, 24, 12, 0.07);
+  --veil: rgba(18, 14, 8, 0.38);
+
+  --t0-bg: #e6eefb;
+  --t0-fg: #2a5fae;
+  --t1-bg: #fdebe2;
+  --t1-fg: #b1451a;
+  --t2-bg: #dcf3ea;
+  --t2-fg: #0b7551;
+  --t3-bg: #fbf0d5;
+  --t3-fg: #8a6100;
+  --t4-bg: #fae3ec;
+  --t4-fg: #a63a63;
+  --t5-bg: #e9e6f8;
+  --t5-fg: #4a3aa7;
+  --t6-bg: #fbe2e1;
+  --t6-fg: #b23130;
+  --t7-bg: #ebe8e1;
+  --t7-fg: #57524a;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #100f0c;
+  --surface: #191712;
+  --surface-2: #1f1c17;
+  --hover: rgba(255, 246, 228, 0.05);
+  --hover-2: rgba(255, 246, 228, 0.09);
+  --line: rgba(255, 246, 228, 0.09);
+  --line-strong: rgba(255, 246, 228, 0.18);
+
+  --ink: #f5f1e8;
+  --ink-2: #c9c3b6;
+  --ink-3: #a09a8e;
+
+  --in: #199e70;
+  --in-ink: #4fca9f;
+  --in-wash: rgba(25, 158, 112, 0.2);
+  --out: #d95926;
+  --out-ink: #f0a07a;
+  --out-wash: rgba(217, 89, 38, 0.22);
+  --series: #3987e5;
+  --series-wash: rgba(57, 135, 229, 0.18);
+  --warn: #eda100;
+  --warn-ink: #eab659;
+  --warn-wash: rgba(201, 133, 0, 0.22);
+
+  --grid: #26231d;
+  --axis: #38342b;
+  --c1: #6aa9f2;
+  --c2: #3987e5;
+  --c3: #2a6cc4;
+  --c4: #1f4f94;
+  --n1: #c9c3b6;
+  --n2: #928c80;
+  --n3: #625d53;
+  --n4: #3b372f;
+  /* Zelfde acht tinten, gestapt voor het donkere oppervlak (#191712): alle checks slagen, ook 3:1. */
+  --k1: #3987e5;
+  --k2: #d95926;
+  --k3: #199e70;
+  --k4: #c98500;
+  --k5: #d55181;
+  --k6: #008300;
+  --k7: #9085e9;
+
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --sh-2: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px -18px rgba(0, 0, 0, 0.7);
+  --sh-pop: 0 24px 64px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 246, 228, 0.09);
+  --veil: rgba(0, 0, 0, 0.55);
+
+  --t0-bg: #1f2a3d;
+  --t0-fg: #7fb0ee;
+  --t1-bg: #3a2318;
+  --t1-fg: #f0a07a;
+  --t2-bg: #16302a;
+  --t2-fg: #5fcaa0;
+  --t3-bg: #35290f;
+  --t3-fg: #e2b458;
+  --t4-bg: #38202b;
+  --t4-fg: #ec93b4;
+  --t5-bg: #262340;
+  --t5-fg: #a79ff0;
+  --t6-bg: #391f1f;
+  --t6-fg: #ee8f8e;
+  --t7-bg: #2a2722;
+  --t7-fg: #b8b2a6;
+}

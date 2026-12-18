@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Geist; src: url("../src/assets/fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 440px; }
+  body {
+    font-family: Geist, system-ui, sans-serif;
+    color: #f4f2ec;
+    background:
+      radial-gradient(900px 420px at 88% 120%, rgba(235, 104, 52, 0.22), transparent 60%),
+      radial-gradient(700px 380px at 0% -20%, rgba(255, 255, 255, 0.06), transparent 60%),
+      #17130e;
+    overflow: hidden;
+    position: relative;
+  }
+  .raster {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(90deg, #000 0%, transparent 70%);
+  }
+  .tekst { position: absolute; left: 72px; top: 58px; width: 600px; }
+  .merk { display: flex; align-items: center; gap: 16px; }
+  .merk svg { width: 56px; height: 56px; }
+  .merk span { font-size: 40px; font-weight: 650; letter-spacing: -0.02em; }
+  h1 { margin-top: 28px; font-size: 46px; line-height: 1.08; font-weight: 640; letter-spacing: -0.03em; }
+  h1 em { font-style: normal; color: #eb6834; }
+  p { margin-top: 18px; font-size: 18px; line-height: 1.5; color: #b9b2a5; max-width: 500px; }
+  .chips { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-size: 13.5px; font-weight: 540; color: #d9d3c7; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09); }
+  .scherm {
+    position: absolute; left: 690px; top: 54px; width: 720px; height: 450px;
+    border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 40px 80px rgba(0,0,0,.55), 0 0 0 8px rgba(255,255,255,.03);
+    transform: perspective(1600px) rotateY(-9deg) rotateX(3deg);
+    transform-origin: left center;
+  }
+  .scherm img { width: 100%; display: block; }
+</style>
+</head>
+<body>
+  <div class="raster"></div>
+  <div class="tekst">
+    <div class="merk">
+      <svg viewBox="0 0 32 32" role="img" aria-label="FinOS"><title>FinOS</title><rect width="32" height="32" rx="9" fill="#f4f2ec"/><rect x="9" y="8" width="4" height="16" rx="2" fill="#17130e"/><rect x="9" y="8" width="14" height="4" rx="2" fill="#17130e"/><rect x="9" y="14" width="10" height="4" rx="2" fill="#17130e"/><circle cx="22" cy="22" r="2.6" fill="#eb6834"/></svg>
+      <span>FinOS</span>
+    </div>
+    <h1>Je financiën,<br>kloppend tot <em>op de cent</em>.</h1>
+    <p>Een persoonlijk financieel besturingssysteem op Actual Budget: bank-sync, slimme indeling en een dagelijkse controle die meerekent.</p>
+    <div class="chips"><span>Bank-sync 4× per dag</span><span>Dagelijkse controle</span><span>Volledig privé</span></div>
+  </div>
+  <div class="scherm"><img src="../../../docs/assets/dashboard-donker.png" alt=""></div>
+</body>
+</html>

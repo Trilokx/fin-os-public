@@ -1,0 +1,6 @@
+prioriteit;bestemming;type;pot;bedrag_pm;regel
+1;Vaste lasten;Rekening;Betaalrekening;1290,00;Som van de bevestigde verplichtingen.
+2;Boodschappen;Leefgeld;Betaalrekening;300,00;Dagelijkse boodschappen.
+3;Vervoer;Leefgeld;Betaalrekening;100,00;Brandstof, OV en parkeren.
+4;Noodbuffer;Sparen;Buffer;150,00;Tot het buffer-doel is bereikt.
+5;Vakantie;Sparen;Vakantie;125,00;Vast bedrag per maand.

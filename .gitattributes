@@ -1,0 +1,4 @@
+# The app uses LF (Biome); without this, Windows checkouts get CRLF and lint fails.
+app/** text=auto eol=lf
+# Scripts for the macOS host must use LF, otherwise bash refuses them.
+mac/** text eol=lf

@@ -1,0 +1,4 @@
+rekening;naam;soort;rol;meetellen_als_betaalrekening
+NL00DEMO0000000001;Betaalrekening;betaal;Salaris, vaste lasten en dagelijkse uitgaven;Ja
+0000000000001;Creditcard;creditcard;Online aankopen, maandelijks afgelost;Nee
+D 000-00001;Spaarrekening;spaar;Buffer en spaardoelen;Nee
