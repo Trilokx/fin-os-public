@@ -1,0 +1,15 @@
+{
+  "name": "@finos/shared",
+  "private": true,
+  "type": "module",
+  "description": "Het contract tussen server en frontend: zod-schema's en types.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "4.6.6"
+  }
+}

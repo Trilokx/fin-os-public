@@ -1,0 +1,57 @@
+name: Bug report
+description: Report something that does not work as documented.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please do **not** include
+        personal data, real account numbers, exports, credentials or private
+        configuration. For security issues use SECURITY.md instead of a public issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include commands or UI steps. Use the demo fixture where possible.
+      placeholder: |
+        1. Run ...
+        2. Open ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Release tag, branch and commit SHA, or the public release version.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Frontend
+        - Server / API
+        - Chain / Python tools
+        - Actual Budget integration
+        - Documentation / assets
+        - Other / unsure
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node.js version, Python version (if relevant), browser and theme.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Paste logs or screenshots with fictional data only; remove names, amounts, tokens and paths.
+      render: text

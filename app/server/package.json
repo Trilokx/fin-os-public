@@ -1,0 +1,28 @@
+{
+  "name": "@finos/server",
+  "private": true,
+  "type": "module",
+  "description": "Achterkant van de FinOS-app: leest live uit Actual, rekent, en levert getypeerde API-routes.",
+  "scripts": {
+    "dev": "tsx watch src/main.ts --fixture",
+    "dev:live": "tsx watch src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "schrijfproef": "tsx scripts/schrijfproef.ts",
+    "test": "vitest run",
+    "build": "node esbuild.mjs"
+  },
+  "dependencies": {
+    "@actual-app/api": "26.9.0",
+    "@finos/shared": "*",
+    "fastify": "5.12.6",
+    "fastify-type-provider-zod": "7.0.0",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "esbuild": "0.28.2",
+    "fast-check": "4.10.2",
+    "tsx": "4.23.15",
+    "vitest": "5.1.2"
+  }
+}

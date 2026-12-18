@@ -1,0 +1,11 @@
+{
+  "name": "finos-actual-sync",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node sync.mjs"
+  },
+  "dependencies": {
+    "@actual-app/api": "26.9.0"
+  }
+}

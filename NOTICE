@@ -1,0 +1,48 @@
+# Third-party notices
+
+FinOS builds on and bundles work by other projects. This file records the
+components and attribution included in this repository.
+
+## Actual Budget
+
+FinOS integrates with and includes a small frontend patch for
+[Actual Budget](https://github.com/actualbudget/actual), pinned in
+`actual-upstream.lock.json` (Actual 26.9.0, commit
+`59fe126f637d858c061e1eeedbef5436c8f2225a`). Actual Budget is distributed under
+the MIT License. Interface translations are pinned from
+[actualbudget/translations](https://github.com/actualbudget/translations).
+
+## Fonts
+
+The Geist variable font is bundled in `app/frontend/src/assets/fonts/` under the
+SIL Open Font License 1.1. The license text is included alongside the font as
+`LICENSE-Geist.txt`.
+
+## Icons
+
+Category icons come from [Lucide](https://lucide.dev), distributed under the
+ISC License.
+
+## Brand and bank logos
+
+The merchant and bank logos in `app/frontend/public/logos/` are trademarks of
+their respective owners. They are bundled only to make demo transactions
+recognisable and are not intended to suggest affiliation with, sponsorship by,
+or endorsement by those organisations. No ownership of these marks is claimed.
+The FinOS project mark (`app/frontend/public/favicon.svg` and the app icon PNGs)
+is original artwork for this project.
+
+## Other dependencies
+
+Other direct and transitive dependencies are declared in the lockfiles in
+`app/` and `actual/`; each package remains under its own license.
+
+## Documentation visuals
+
+All visuals in `docs/assets/` are illustrative mockups with fictional demo data.
+Their generator, HTML/CSS/SVG sources, attribution and licenses are recorded in
+[`docs/assets/README.md`](docs/assets/README.md). The Geist font under
+`docs/assets/src/fonts/` is distributed under the SIL Open Font License 1.1
+(see `docs/assets/src/fonts/LICENSE-Geist.txt`).
+
+All product names, logos and brands are property of their respective owners. Use of these names, logos and brands does not imply endorsement.

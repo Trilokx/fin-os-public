@@ -1,0 +1,8 @@
+/* Geist (variabel, OFL), zelf gehost: geen verzoek naar buiten. Licentie: src/assets/fonts/LICENSE-Geist.txt */
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

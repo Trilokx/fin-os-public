@@ -1,0 +1,7 @@
+groep;omschrijving;patroon;bedrag_pm;maanden_per_jaar;frequentie;essentieel;status
+Wonen;Huur;Woningstichting Voorbeeld;850,00;12;Maandelijks;Ja;Actief
+Energie;Energie;Eneco;94,00;12;Maandelijks;Ja;Actief
+Telecom;Internet en mobiel;Odido;55,00;12;Maandelijks;Ja;Actief
+Verzekering;Zorgverzekering;Zorgverzekeraar Voorbeeld;145,00;12;Maandelijks;Ja;Actief
+Abonnement;Netflix;Netflix;13,99;12;Maandelijks;Nee;Actief
+Abonnement;Spotify;Spotify;10,99;12;Maandelijks;Nee;Actief

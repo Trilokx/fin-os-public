@@ -1,0 +1,104 @@
+server {
+  listen 5006 ssl;
+  server_name _;
+
+  # Deze poort spreekt alleen TLS. Wie http:// intikt krijgt anders "400 Bad
+  # Request"; stuur hem door naar https://.
+  error_page 497 =301 https://$host:$server_port$request_uri;
+
+  ssl_certificate /etc/nginx/tls/localhost.crt;
+  ssl_certificate_key /etc/nginx/tls/localhost.key;
+
+  client_max_body_size 60m;
+
+  location / {
+    proxy_pass https://actual_server:5006;
+    # De servercontainer gebruikt hetzelfde lokale certificaat; verifieer de
+    # upstream dus gewoon in plaats van blind te vertrouwen.
+    proxy_ssl_verify on;
+    proxy_ssl_trusted_certificate /etc/nginx/tls/localhost.crt;
+    proxy_ssl_server_name on;
+    proxy_ssl_name localhost;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header User-Agent $http_user_agent;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-For ${PSU_IP_ADDRESS};
+    proxy_set_header X-Real-IP ${PSU_IP_ADDRESS};
+
+    # De Enable Banking-autorisatie laat een poll wachten op de callback van
+    # de bank. Zonder ruimere time-outs breekt nginx die af met een 504.
+    proxy_read_timeout 600s;
+    proxy_send_timeout 600s;
+  }
+}
+
+# FinOS-app: eigen oorsprong (poort 5010), zodat de service worker van
+# Actual op 5006 deze pagina's niet onderschept. De app (React, app/frontend,
+# gebouwd naar app/frontend/dist) staat op de hoofdmap; de cijfers komen live
+# van de app-server via /api/.
+server {
+  listen 5010 ssl;
+  server_name _;
+
+  # Zie hierboven: http:// op deze poort wordt doorgestuurd naar https://.
+  error_page 497 =301 https://$host:$server_port$request_uri;
+
+  ssl_certificate /etc/nginx/tls/localhost.crt;
+  ssl_certificate_key /etc/nginx/tls/localhost.key;
+
+  root /usr/share/nginx/app;
+  index index.html;
+
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy no-referrer always;
+  add_header X-Frame-Options DENY always;
+
+  # Achterkant van de app. De naam wordt pas bij een verzoek opgezocht (via
+  # een variabele): draait de app-server niet, dan start nginx toch en blijft
+  # Actual op 5006 bereikbaar.
+  resolver 127.0.0.11 valid=30s ipv6=off;
+  location /api/ {
+    set $app_server http://app_server:8080;
+    proxy_pass $app_server;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_read_timeout 120s;
+    add_header X-Content-Type-Options nosniff always;
+  }
+
+  # Tijdens de overgang stond de app onder /nieuw/; oude bladwijzers komen op dezelfde pagina uit.
+  location = /nieuw {
+    return 301 /;
+  }
+  location ^~ /nieuw/ {
+    rewrite ^/nieuw/(.*)$ /$1 permanent;
+  }
+
+  # nginx kent .webmanifest niet; zonder dit komt het manifest als octet-stream binnen.
+  location = /manifest.webmanifest {
+    types { }
+    default_type application/manifest+json;
+    add_header Cache-Control "no-cache" always;
+    add_header X-Content-Type-Options nosniff always;
+  }
+
+  # De bestanden in assets/ hebben een vingerafdruk in hun naam en mogen dus
+  # voor altijd in de cache; de rest (index.html) wordt elke keer gecontroleerd.
+  location /assets/ {
+    add_header Cache-Control "public, max-age=31536000, immutable" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header X-Frame-Options DENY always;
+    try_files $uri =404;
+  }
+
+  location / {
+    add_header Cache-Control "no-cache" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header X-Frame-Options DENY always;
+    try_files $uri /index.html;
+  }
+}

@@ -1,0 +1,12 @@
+sleutel;waarde;eenheid;toelichting
+netto_salaris;2500,00;EUR/maand;Netto salaris per maand (voorbeeld).
+salarisdag;25;dag;Dag waarop het salaris binnenkomt.
+operationele_buffer_doel;1000;EUR;Wat er na alle vaste lasten minstens op de betaalrekening blijft.
+noodbuffer_minimum;1000;EUR;Ondergrens van de noodbuffer.
+noodbuffer_doel;4000;EUR;Doel van de noodbuffer.
+leefgeld_boodschappen;300;EUR/maand;Boodschappen.
+leefgeld_vervoer;100;EUR/maand;Brandstof, OV en parkeren.
+leefgeld_verzorging;50;EUR/maand;Dagelijkse verzorging.
+leefgeld_sociaal;100;EUR/maand;Uit eten en uitgaan.
+woonbijdrage;850;EUR/maand;Huur.
+datadatum;2026-09-30;datum;Tot en met deze datum zijn de exports verwerkt.
