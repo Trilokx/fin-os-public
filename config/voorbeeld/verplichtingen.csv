@@ -1,0 +1,8 @@
+id;omschrijving;bedrag;volgende_datum;interval_maanden;bevestigd;pot
+huur;Huur;850,00;2026-11-01;1;Ja;
+energie;Energie;94,00;2026-10-05;1;Ja;
+telecom;Internet en mobiel;55,00;2026-10-24;1;Ja;
+zorg;Zorgverzekering;145,00;2026-11-01;1;Ja;
+netflix;Netflix;13,99;2026-10-08;1;Ja;
+spotify;Spotify;10,99;2026-10-12;1;Ja;
+autoverzekering;Autoverzekering (jaarlijks);420,00;2027-03-01;12;Ja;Auto

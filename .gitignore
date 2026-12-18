@@ -1,0 +1,46 @@
+# ── Persoonlijke gegevens: nooit in Git ─────────────────────────────────────
+# Eigen configuratie (bedragen, rekeningen, namen). Alleen het voorbeeld staat in Git.
+/config/*
+!/config/voorbeeld/
+!/config/README.md
+
+# Bankexports, het werkboek en alles wat de keten schrijft (controles, back-ups, exports).
+/input/*
+!/input/.gitkeep
+/output/
+/_audit/
+
+# Actual: de administratie, de lokale API-caches, de sleutels en de gebouwde frontend.
+/actual/.env
+/actual/actual-data/
+/actual/app-data/
+/actual/webroot/
+.actual-api-cache*/
+*.sqlite
+*.sqlite-*
+
+# ── Afhankelijkheden en bouwresultaten ──────────────────────────────────────
+node_modules/
+app/**/dist/
+app/**/dist-e2e/
+app/**/coverage/
+app/frontend/test-results/
+app/frontend/playwright-report/
+src/finos.egg-info/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ── Gereedschap van ontwikkelaars en agents ─────────────────────────────────
+.codex-artifacts/
+.playwright-cli/
+.claude/*
+!.claude/launch.json
+!.claude/skills/
+
+# Restanten van de verwijderde community-stack (bevatten een .env).
+/actual/community/
+
+# Lokale werkprompts voor agents.
+/docs/PROMPT-*.md

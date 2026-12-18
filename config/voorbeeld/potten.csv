@@ -1,0 +1,4 @@
+pot;categorie;type;fysieke_rekening;doel;deadline;prioriteit;automatisch;harde_regel
+Buffer;Noodbuffer;buffer;D 000-00001;4000;;1;Nee;Alleen voor echte noodgevallen.
+Vakantie;Reizen;sinking fund;D 000-00001;1500;2027-06-30;2;Ja;Sparen voor de zomervakantie.
+Auto;Transport;sinking fund;D 000-00001;1200;;3;Ja;Onderhoud, banden en APK.

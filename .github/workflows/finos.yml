@@ -1,0 +1,96 @@
+name: FinOS
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # No secrets or personal data (keys, real IBANs, private configuration) in the repository.
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python tools/secretscan.py --zelftest
+      - run: python tools/secretscan.py
+
+  # Checks, chain and workbook; without private config/ it runs against config/voorbeeld/.
+  financial-regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -e . pytest
+      - run: python -m pytest -q
+
+  # The app (frontend, server and shared schemas): lint, test, build and
+  # end-to-end tests against the demo (fictional data, never real accounts).
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+        working-directory: app/frontend
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            app/frontend/test-results
+            app/frontend/playwright-report
+          retention-days: 7
+
+  # The server image must also build outside this machine (with the tests inside).
+  server-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f app/server/Dockerfile -t finos-app-server:ci .
+
+  actual-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: actualbudget/actual
+          ref: 59fe126f637d858c061e1eeedbef5436c8f2225a
+          path: _audit/actual-upstream
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.18.0
+          cache: yarn
+          cache-dependency-path: _audit/actual-upstream/yarn.lock
+      - run: corepack enable
+      - run: git apply "$GITHUB_WORKSPACE/patches/actual-v26.9.0/financieel-os.patch"
+        working-directory: _audit/actual-upstream
+      - run: yarn install --immutable
+        working-directory: _audit/actual-upstream
+      - run: yarn workspace @actual-app/web typecheck
+        working-directory: _audit/actual-upstream
+      - run: ../../node_modules/.bin/vitest --run src/platform/client/browser-server
+        working-directory: _audit/actual-upstream/packages/loot-core
+      - run: yarn workspace @actual-app/web build:browser
+        working-directory: _audit/actual-upstream

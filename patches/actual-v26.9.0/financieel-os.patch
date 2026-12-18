@@ -1,0 +1,236 @@
+diff --git a/packages/desktop-client/vite.config.mts b/packages/desktop-client/vite.config.mts
+index cab3ce3..87b75b1 100644
+--- a/packages/desktop-client/vite.config.mts
++++ b/packages/desktop-client/vite.config.mts
+@@ -339,7 +339,11 @@ export default defineConfig(async ({ mode, command }) => {
+       mode === 'desktop'
+         ? undefined
+         : VitePWA({
+-            registerType: 'prompt',
++            // Automatisch bijwerken: met 'prompt' bleef de service worker na
++            // elke herbouw op de oude, geprecachte bundel staan totdat iemand
++            // handmatig op bijwerken klikte. De app leek dan te hangen op een
++            // verouderd bestand terwijl de server al een nieuwe versie gaf.
++            registerType: 'autoUpdate',
+             // TODO:  The plugin worker build is currently disabled due to issues with offline support. Fix this
+             // strategies: 'injectManifest',
+             // srcDir: 'service-worker',
+@@ -364,6 +368,12 @@ export default defineConfig(async ({ mode, command }) => {
+               type: 'module',
+             },
+             workbox: {
++              // Nieuwe service worker meteen laten overnemen. Zonder deze twee
++              // blijft een nieuwe build in 'waiting' staan en serveert de oude
++              // service worker de geprecachte index.html, waardoor de browser
++              // een verouderde bundel blijft laden.
++              skipWaiting: true,
++              clientsClaim: true,
+               globPatterns: [
+                 '**/*.{js,css,html,txt,wasm,sql,sqlite,ico,png,woff2,webmanifest}',
+               ],
+diff --git a/packages/loot-core/src/platform/client/browser-preload/start.ts b/packages/loot-core/src/platform/client/browser-preload/start.ts
+index 04e5be0..18ab815 100644
+--- a/packages/loot-core/src/platform/client/browser-preload/start.ts
++++ b/packages/loot-core/src/platform/client/browser-preload/start.ts
+@@ -67,6 +67,25 @@ export function startBrowserBackend(
+         localStorage.removeItem('SharedArrayBufferOverride');
+       }
+ 
++      // A SharedWorker that fails to load only reports it asynchronously via
++      // 'error'; the try/catch below never sees it. Until the coordinator
++      // has answered, such an error means it will never answer.
++      let coordinatorAnswered = false;
++      sharedPort.addEventListener('message', () => {
++        coordinatorAnswered = true;
++      });
++      sharedWorker.addEventListener('error', () => {
++        if (coordinatorAnswered) return;
++        bridge.useDirectWorker({
++          type: 'init',
++          ...initPayload,
++          hasSharedArrayBuffer: !!window.SharedArrayBuffer,
++          isSharedArrayBufferOverrideEnabled: localStorage.getItem(
++            'SharedArrayBufferOverride',
++          ),
++        });
++      });
++
+       sharedPort.postMessage({
+         type: 'init',
+         ...initPayload,
+diff --git a/packages/loot-core/src/platform/client/browser-preload/worker-bridge.ts b/packages/loot-core/src/platform/client/browser-preload/worker-bridge.ts
+index a124f55..fd9fddd 100644
+--- a/packages/loot-core/src/platform/client/browser-preload/worker-bridge.ts
++++ b/packages/loot-core/src/platform/client/browser-preload/worker-bridge.ts
+@@ -34,6 +34,8 @@ export class WorkerBridge {
+   _onVisibilityChange: () => void;
+   localBackendWorker: Worker | null;
+   backendWorkerUrl: URL;
++  /** Set when the SharedWorker could not load and this tab runs alone. */
++  directWorker: Worker | null;
+ 
+   constructor(sharedPort: MessagePort, backendWorkerUrl: URL) {
+     this._sharedPort = sharedPort;
+@@ -45,6 +47,7 @@ export class WorkerBridge {
+     this._wasHidden = document.visibilityState === 'hidden';
+     this.localBackendWorker = null;
+     this.backendWorkerUrl = backendWorkerUrl;
++    this.directWorker = null;
+ 
+     this._onVisibilityChange = () => {
+       if (document.visibilityState === 'hidden') {
+@@ -75,11 +78,46 @@ export class WorkerBridge {
+   }
+ 
+   postMessage(msg: unknown) {
++    if (this.directWorker) {
++      this.directWorker.postMessage(msg);
++      return;
++    }
+     // All messages go through the SharedWorker for coordination.
+     // The SharedWorker forwards to the leader's Worker via __to-worker.
+     this._sharedPort.postMessage(msg);
+   }
+ 
++  /**
++   * Fallback when the SharedWorker script fails to load (for example a
++   * browser that does not trust the local certificate: Chromium blocks
++   * shared and service workers then, but not dedicated workers). Without
++   * this the app waits forever on "Initializing the connection to the local
++   * database". This tab then runs its own backend Worker, like the direct
++   * path in start.ts.
++   */
++  useDirectWorker(initMsg: unknown) {
++    if (this.directWorker) return;
++    logger.log(
++      '[WorkerBridge] SharedWorker unavailable, falling back to direct Worker',
++    );
++    this._terminateLocalBackendWorker();
++    const worker = new Worker(this.backendWorkerUrl);
++    this.directWorker = worker;
++    initSQLBackend(worker);
++    worker.addEventListener('message', event => {
++      const data = event.data as BridgeMessage;
++      if (
++        data &&
++        typeof data.type === 'string' &&
++        data.type.startsWith('__absurd:')
++      ) {
++        return;
++      }
++      this._dispatch(event);
++    });
++    worker.postMessage(initMsg);
++  }
++
+   addEventListener(type: string, handler: (e: MessageEvent) => void) {
+     this._listeners.push({ type, handler });
+   }
+diff --git a/packages/loot-core/src/platform/client/browser-server/coordinator.test.ts b/packages/loot-core/src/platform/client/browser-server/coordinator.test.ts
+index 3fb9105..1e3182a 100644
+--- a/packages/loot-core/src/platform/client/browser-server/coordinator.test.ts
++++ b/packages/loot-core/src/platform/client/browser-server/coordinator.test.ts
+@@ -1134,4 +1134,31 @@ describe('SharedWorker coordinator', () => {
+       expect(coordinator.getState().budgetGroups.has('budget-1')).toBe(false);
+     });
+   });
++
++  // Regression: a tab that vanishes while it owned the "__lobby" group left the
++  // group behind. Every later tab was then UNASSIGNED with no live backend, and
++  // the app hung on "Loading global preferences...".
++  describe('stale lobby recovery', () => {
++    it('elects a new leader after the only lobby tab dies without closing', () => {
++      const first = connectTab(coordinator);
++      sendInit(first);
++      expect(coordinator.getState().budgetGroups.has('__lobby')).toBe(true);
++
++      // The tab disappears without sending "tab-closing" — a crash or a
++      // force-closed tab. Two heartbeats pass with no pong, so it is removed.
++      vi.advanceTimersByTime(10_000);
++      vi.advanceTimersByTime(10_000);
++
++      const fresh = connectTab(coordinator);
++      sendInit(fresh);
++
++      const lobby = coordinator.getState().budgetGroups.get('__lobby');
++      expect(lobby?.leaderPort).toBe(fresh);
++      expect(
++        fresh.postMessage.mock.calls.some(
++          call => call[0]?.type === '__become-leader',
++        ),
++      ).toBe(true);
++    });
++  });
+ });
+diff --git a/packages/loot-core/src/platform/client/browser-server/coordinator.ts b/packages/loot-core/src/platform/client/browser-server/coordinator.ts
+index 3f73219..4b55f48 100644
+--- a/packages/loot-core/src/platform/client/browser-server/coordinator.ts
++++ b/packages/loot-core/src/platform/client/browser-server/coordinator.ts
+@@ -138,7 +138,9 @@ export function createCoordinator({
+ 
+   function hasConnectedBackend() {
+     for (const [, group] of budgetGroups) {
+-      if (group.backendConnected) {
++      // A group whose leader tab is gone keeps backendConnected = true forever.
++      // Counting it would leave every new tab UNASSIGNED with no live backend.
++      if (group.backendConnected && connectedPorts.includes(group.leaderPort)) {
+         return true;
+       }
+     }
+@@ -149,6 +151,31 @@ export function createCoordinator({
+     return group.leaderPort === port || group.followers.has(port);
+   }
+ 
++  /**
++   * True when some group is still owned by a connected tab. A group whose
++   * leader tab is gone must not count: it would keep every new tab UNASSIGNED
++   * while nothing actually serves the backend.
++   */
++  function hasLiveGroup() {
++    for (const [, group] of budgetGroups) {
++      if (connectedPorts.includes(group.leaderPort)) return true;
++    }
++    return false;
++  }
++
++  /**
++   * Drop a lobby whose leader tab is gone. Without this the dead lobby keeps
++   * answering (and swallowing) work for every new tab, which leaves the app
++   * stuck on "Loading global preferences...".
++   */
++  function clearStaleLobby() {
++    const lobby = budgetGroups.get('__lobby');
++    if (!lobby) return;
++    if (connectedPorts.includes(lobby.leaderPort)) return;
++    budgetGroups.delete('__lobby');
++    logState('Dropped stale lobby group');
++  }
++
+   function movePortToUnassigned(port: CoordinatorPort) {
+     const prevBudget = portToBudget.get(port);
+     if (prevBudget) {
+@@ -209,7 +236,10 @@ export function createCoordinator({
+     }
+ 
+     if (!normalizedBudgetId) {
+-      if (budgetGroups.size === 0) {
++      // A leftover lobby with a dead leader must never keep a new tab
++      // UNASSIGNED; only a group with a live tab may do that.
++      clearStaleLobby();
++      if (!hasLiveGroup()) {
+         electLeader('__lobby', port);
+         logState('Tab resumed into lobby');
+       } else {
+@@ -572,10 +602,11 @@ export function createCoordinator({
+           if (lastAppInitFailure) {
+             port.postMessage(lastAppInitFailure);
+           } else {
++            clearStaleLobby();
+             if (hasConnectedBackend()) {
+               port.postMessage({ type: '__role-change', role: 'UNASSIGNED' });
+               port.postMessage({ type: 'connect' });
+-            } else if (budgetGroups.size > 0) {
++            } else if (hasLiveGroup()) {
+               port.postMessage({ type: '__role-change', role: 'UNASSIGNED' });
+             } else {
+               electLeader('__lobby', port);

@@ -1,0 +1,3 @@
+rekening;datum;saldo;bevestigd;bron
+NL00DEMO0000000001;2026-09-30;1250,00;Ja;Voorbeeld: saldo uit de bank-app.
+0000000000001;2026-09-30;-85,40;Ja;Voorbeeld: openstaand bedrag op de creditcard.

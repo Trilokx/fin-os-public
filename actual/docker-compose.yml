@@ -1,0 +1,82 @@
+services:
+  actual_server:
+    # Pin op de geteste digest (serverversie 26.9.0). Een tag als 'latest'
+    # verandert stil en breekt een werkende administratie zonder waarschuwing.
+    image: docker.io/actualbudget/actual-server@sha256:552beab3dec8c93d46b8b9245612d63c3f123b8a45063a474f53e229b17621d3
+    container_name: finos-actual-server
+    environment:
+      # De eigen frontend-build (met de vijf Nederlandse hoofditems) wordt
+      # hier ingelezen. Zonder deze variabele serveert de server zijn eigen
+      # meegeleverde frontend. Zo is geen nieuwe image nodig: alleen de map
+      # actual/webroot/ hoeft gevuld te zijn.
+      ACTUAL_WEB_ROOT: /webroot
+    volumes:
+      - ./actual-data:/data
+      # Alleen-lezen: de server mag de frontend niet kunnen wijzigen.
+      - ./webroot:/webroot:ro
+    healthcheck:
+      test: ["CMD-SHELL", "NODE_EXTRA_CA_CERTS=/data/localhost.crt node scripts/health-check.js"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  proxy:
+    image: docker.io/library/nginx@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+    container_name: finos-actual-proxy
+    ports:
+      - "127.0.0.1:5006:5006"
+      # FinOS-app (alleen lokaal bereikbaar)
+      - "127.0.0.1:5010:5010"
+    environment:
+      PSU_IP_ADDRESS: ${FINOS_PSU_IP_ADDRESS:?FINOS_PSU_IP_ADDRESS is required}
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./actual-data/localhost.crt:/etc/nginx/tls/localhost.crt:ro
+      - ./actual-data/localhost.key:/etc/nginx/tls/localhost.key:ro
+      # De app (React) op de hoofdmap van poort 5010. Bouwen en uitrollen met mac/finos.sh bouw.
+      - ../app/frontend/dist:/usr/share/nginx/app:ro
+    depends_on:
+      actual_server:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Achterkant van de FinOS-app (https://localhost:5010/api/).
+  # Leest en schrijft Actual via de officiele API; niet van buiten bereikbaar,
+  # alleen via nginx.
+  app_server:
+    build:
+      context: ..
+      dockerfile: app/server/Dockerfile
+    image: finos-app-server:lokaal
+    container_name: finos-app-server
+    env_file: .env
+    environment:
+      ACTUAL_SERVER_URL: https://actual_server:5006
+      ACTUAL_DATA_DIR: /cache
+      NODE_EXTRA_CA_CERTS: /certs/localhost.crt
+      # Comma-separated origins, e.g. the server's Tailscale address (set FINOS_APP_ORIGIN in actual/.env).
+      FINOS_APP_ORIGIN: ${FINOS_APP_ORIGIN:-https://localhost:5010}
+      FINOS_CONFIG_DIR: /config
+      FINOS_AUDIT_DIR: /audit
+      # Eigen gegevens van de app (het wijzigingslog); schrijfbaar.
+      FINOS_DATA_DIR: /data
+      # Voornaam voor de begroeting in de app.
+      FINOS_NAAM: ${FINOS_NAAM:-}
+    volumes:
+      # Alleen lezen: doelen, vaste lasten, vermogen en bronstatus.
+      - ../config:/config:ro
+      - ../_audit:/audit:ro
+      - ./actual-data/localhost.crt:/certs/localhost.crt:ro
+      - app-cache:/cache
+      # Het wijzigingslog: van elke wijziging die de app maakt staat er wat het was en wat het werd
+      # (terugdraaien). Een map naast de rest, zodat de back-up hem kan meenemen; staat niet in Git.
+      - ./app-data:/data
+    depends_on:
+      actual_server:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  app-cache:

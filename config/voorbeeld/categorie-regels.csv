@@ -1,0 +1,20 @@
+prioriteit;patroon;richting;categorie;subcategorie;type;pot;meetellen;intern;regel
+1;Spaarrekening;*;Interne overboeking;Sparen;Intern;Intern;Nee;Ja;Overboeking tussen eigen betaal- en spaarrekening.
+1;Overboeking naar betaalrekening;*;Interne overboeking;Sparen;Intern;Intern;Nee;Ja;Opname van de spaarrekening naar de betaalrekening.
+2;Betaling naar creditcard;*;Creditcardaflossing;Aflossing;Intern;Intern;Nee;Ja;Aflossing creditcard. De losse kaarttransacties tellen al mee.
+3;Incasso ING creditcard;Af;Creditcardaflossing;Aflossing;Intern;Intern;Nee;Ja;Automatische creditcardaflossing.
+8;Werkgever BV;Bij;Inkomen;Salaris;Inkomen;Inkomen;Ja;Nee;Netto maandsalaris.
+10;Woningstichting Voorbeeld;Af;Vaste lasten;Wonen;Vaste lasten;Essentieel;Ja;Nee;Huur.
+11;Eneco;Af;Vaste lasten;Energie;Vaste lasten;Essentieel;Ja;Nee;Energie.
+12;Odido;Af;Vaste lasten;Telecom;Vaste lasten;Essentieel;Ja;Nee;Internet en mobiel.
+13;Zorgverzekeraar Voorbeeld;Af;Vaste lasten;Zorgverzekering;Vaste lasten;Essentieel;Ja;Nee;Zorgverzekering.
+20;Netflix;*;Tech & software;Streaming;Abonnement;Geen;Ja;Nee;Streamingdienst.
+21;Spotify;*;Tech & software;Streaming;Abonnement;Geen;Ja;Nee;Muziekdienst.
+30;Albert Heijn;*;Boodschappen;Supermarkt;Variabel;Leven;Ja;Nee;Supermarkt.
+31;Jumbo;*;Boodschappen;Supermarkt;Variabel;Leven;Ja;Nee;Supermarkt.
+32;Lidl;*;Boodschappen;Supermarkt;Variabel;Leven;Ja;Nee;Supermarkt.
+40;Shell;*;Vervoer;Brandstof;Variabel;Leven;Ja;Nee;Tanken.
+41;NS GROEP;*;Vervoer;OV;Variabel;Leven;Ja;Nee;Trein.
+50;Thuisbezorgd;*;Uit eten & uitgaan;Bezorging;Variabel;Leefstijl;Ja;Nee;Eten bestellen.
+60;Kruidvat;*;Verzorging & gezondheid;Drogist;Variabel;Leven;Ja;Nee;Drogist.
+70;bol.com;*;Overig/onbekend;Webwinkel;Variabel;Onbekend;Ja;Nee;Webwinkel, inhoud verschilt per bestelling.

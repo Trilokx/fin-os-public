@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/actualbudget/actual.git",
+  "commit": "59fe126f637d858c061e1eeedbef5436c8f2225a",
+  "version": "26.9.0",
+  "patch": "patches/actual-v26.9.0/financieel-os.patch",
+  "translations": {
+    "repository": "https://github.com/actualbudget/translations.git",
+    "commit": "8b723f99b6b219f5dbca1eb800b8ee1960bccf28",
+    "path": "packages/desktop-client/locale",
+    "waarom": "De Nederlandse interface zit in deze map. Hij staat in .gitignore van de fork en zit dus niet in de patch; zonder deze pin is de uitgerolde frontend niet te reproduceren."
+  },
+  "frontend_build": "corepack yarn workspace @actual-app/web build:browser",
+  "frontend_typecheck": "corepack yarn workspace @actual-app/web typecheck",
+  "frontend_test": "node_modules/.bin/vitest --run packages/desktop-client/src/components/financieel/overviewModel.test.ts"
+}

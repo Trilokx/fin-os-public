@@ -1,0 +1,17 @@
+# Docker-context is de repository-root (voor app/server/Dockerfile).
+# Alles uitsluiten behalve wat de image nodig heeft: geen bankexports,
+# geen _audit, geen sleutels, geen node_modules.
+*
+!app/package.json
+!app/package-lock.json
+!app/tsconfig.base.json
+!app/shared/package.json
+!app/shared/tsconfig.json
+!app/shared/src
+!app/server/package.json
+!app/server/tsconfig.json
+!app/server/vitest.config.ts
+!app/server/esbuild.mjs
+!app/server/src
+!app/server/test
+!app/frontend/package.json
