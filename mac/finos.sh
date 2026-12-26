@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FinOS on the macOS host: start, build and deploy, the daily chain and the watchdog.
+# Fin OS on the macOS host: start, build and deploy, the daily chain and the watchdog.
 #
 #   mac/finos.sh start    Docker en de containers starten (doet niets als ze al draaien)
 #   mac/finos.sh stop     De containers stoppen

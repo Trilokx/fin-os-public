@@ -197,7 +197,7 @@ def vraag(body, sleutel_api):
         req = urllib.request.Request(URL, data=data, method="POST", headers={
             "Authorization": f"Bearer {sleutel_api}",
             "Content-Type": "application/json",
-            "X-OpenRouter-Title": "FinOS",
+            "X-OpenRouter-Title": "Fin OS",
         })
         try:
             with urllib.request.urlopen(req, timeout=60) as r:

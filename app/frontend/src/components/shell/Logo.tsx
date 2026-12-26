@@ -21,7 +21,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cx('inline-flex items-center gap-[11px]', className)}>
       <Logomerk />
-      <span className="text-[16.5px] font-[650] tracking-[-0.02em]">FinOS</span>
+      <span className="text-[16.5px] font-[650] tracking-[-0.02em]">Fin OS</span>
     </span>
   );
 }

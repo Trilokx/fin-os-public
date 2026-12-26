@@ -4,8 +4,8 @@ Actual Budget and the scripts of the daily chain.
 
 | File | What |
 |---|---|
-| `docker-compose.yml` | The stack: `actual_server`, `proxy` (nginx, TLS) and `app_server` (FinOS). Images pinned by digest. |
-| `nginx/default.conf.template` | `:5006` to Actual, `:5010` for the app and `/api` to the FinOS server. |
+| `docker-compose.yml` | The stack: `actual_server`, `proxy` (nginx, TLS) and `app_server` (Fin OS). Images pinned by digest. |
+| `nginx/default.conf.template` | `:5006` to Actual, `:5010` for the app and `/api` to the Fin OS server. |
 | `.env.example` | All settings; copy to `.env` (outside Git). |
 | `config.mjs`, `verbinding.mjs` | Connection to Actual for scripts: live, or on a disconnected copy. |
 | `sync.mjs` | Bank sync via Enable Banking (step `bank-sync`). |

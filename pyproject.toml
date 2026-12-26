@@ -1,7 +1,7 @@
 [project]
 name = "finos"
 version = "0.1.0"
-description = "FinOS: controles, keten en het werkboek (deterministische verwerking van bankexports)"
+description = "Fin OS: controles, keten en het werkboek (deterministische verwerking van bankexports)"
 requires-python = ">=3.11"
 dependencies = ["pandas>=2.0", "openpyxl>=3.1", "PyJWT>=2.8"]
 

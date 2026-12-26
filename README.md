@@ -1,11 +1,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dashboard-dark.png">
-    <img src="docs/assets/dashboard-light.png" alt="FinOS dashboard mockup with account balances, net worth, spending and cash flow; fictional data" width="100%">
+    <img src="docs/assets/dashboard-light.png" alt="Fin OS dashboard mockup with account balances, net worth, spending and cash flow; fictional data" width="100%">
   </picture>
 </p>
 
-<h1 align="center">FinOS</h1>
+<h1 align="center">Fin OS</h1>
 
 <p align="center"><strong>Self-hosted personal finance app on Actual Budget with bank sync and daily checks.</strong></p>
 
@@ -17,7 +17,7 @@
   <a href="app/package.json"><img src="https://img.shields.io/badge/Node.js-%E2%89%A522.12-5fa04e?logo=nodedotjs&logoColor=white" alt="Node.js 22.12 or newer"></a>
 </p>
 
-Most budgeting tools show whatever the bank reported and hope the totals match. FinOS sits on top of Actual Budget, keeps every calculation in whole cents on the server, and runs an independent daily reconciliation that turns any gap into a visible warning. It is for one household that wants to self-host its finances — not a multi-user SaaS.
+Most budgeting tools show whatever the bank reported and hope the totals match. Fin OS sits on top of Actual Budget, keeps every calculation in whole cents on the server, and runs an independent daily reconciliation that turns any gap into a visible warning. It is for one household that wants to self-host its finances — not a multi-user SaaS.
 
 <p align="center">
   <a href="#demo">Demo</a> ·
@@ -29,20 +29,20 @@ Most budgeting tools show whatever the bank reported and hope the totals match. 
 
 > **Demo data and visuals.** The demo uses fictional data only. Visuals in this README are illustrative mockups with fictional data and do not show real accounts or personal information. Personal configuration, exports, databases and secrets are not included in this repository.
 
-## Why FinOS
+## Why Fin OS
 
-Most budgeting apps show what the bank reported and hope it adds up. FinOS starts
+Most budgeting apps show what the bank reported and hope it adds up. Fin OS starts
 from the opposite principle: **a number you cannot trust is worse than no number.**
 
 - **Accurate to the cent.** All calculation rules live in one place on the server,
   in whole cents. Every day an independent script recalculates everything and
   compares it with what the app shows and what the bank reports. A difference
   becomes a warning, never a silent error.
-- **Unknown stays unknown.** Missing data is shown as missing. FinOS never shows
+- **Unknown stays unknown.** Missing data is shown as missing. Fin OS never shows
   a zero or a guess as if it were a fact.
 - **Every change is reversible.** Categorising, rules, merging and imports all go
   through one write path with a durable change log and verification afterwards.
-- **Your data stays yours.** FinOS runs on your own machine, is reachable only on
+- **Your data stays yours.** Fin OS runs on your own machine, is reachable only on
   your private network, and fetches nothing from third parties while you use it —
   not even logos or fonts.
 - **Boring on purpose.** Syncing, linking, checking and backing up happen
@@ -83,7 +83,7 @@ from the opposite principle: **a number you cannot trust is worse than no number
     portion, with a proposal based on your own averages. One-off expenses are
     excluded from averages.</td>
     <td><b>Accounts and net worth.</b> Balances per group, net worth with assets
-    and debts, and a check per account when FinOS matches what the bank reports
+    and debts, and a check per account when Fin OS matches what the bank reports
     exactly.</td>
   </tr>
 </table>
@@ -105,13 +105,13 @@ from the opposite principle: **a number you cannot trust is worse than no number
 The demo runs entirely locally with deterministic fictional data. It needs no Actual server, bank login or API key. Visuals in this README are illustrative mockups with fictional data and do not depict a real household.
 
 <p align="center">
-  <img src="docs/assets/banner.png" alt="FinOS banner mockup: personal finances, accurate down to the cent; fictional data" width="100%">
+  <img src="docs/assets/banner.png" alt="Fin OS banner mockup: personal finances, accurate down to the cent; fictional data" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/assets/phone-light.png" alt="FinOS mobile dashboard mockup in light theme with balances and spending chart; fictional data" width="260">
+  <img src="docs/assets/phone-light.png" alt="Fin OS mobile dashboard mockup in light theme with balances and spending chart; fictional data" width="260">
   &nbsp;&nbsp;
-  <img src="docs/assets/phone-dark.png" alt="FinOS mobile transaction list mockup in dark theme; fictional data" width="260">
+  <img src="docs/assets/phone-dark.png" alt="Fin OS mobile transaction list mockup in dark theme; fictional data" width="260">
 </p>
 
 The phone views illustrate the same fictional household on a narrow screen. Start the demo with the commands in [Quick start](#quick-start) and open `http://localhost:5173`.
@@ -157,11 +157,11 @@ flowchart LR
   subgraph host["Your own host (e.g. macOS server)"]
     chain["Daily chain<br/>4× per day via launchd"]
     actual[("Actual Budget<br/>the accounting source")]
-    app["FinOS server<br/>Fastify + zod"]
+    app["Fin OS server<br/>Fastify + zod"]
     check["Independent<br/>reconciliation"]
     backup["Encrypted<br/>backup"]
   end
-  web["FinOS app<br/>React, PWA"]
+  web["Fin OS app<br/>React, PWA"]
 
   bank --> chain --> actual
   card --> app
@@ -174,12 +174,12 @@ flowchart LR
 ```
 
 1. **Actual Budget is the accounting source.** Accounts, transactions, categories,
-   rules and budgets live in Actual. FinOS does not replace Actual; it turns it
+   rules and budgets live in Actual. Fin OS does not replace Actual; it turns it
    into a product.
 2. **The daily chain** (`mac/finos.sh sync`, at 07:00, 12:00, 17:00 and 22:00 in
    the default macOS setup) fetches new transactions, links transfers and savings
    pots, exports a copy, takes a backup and runs the checks.
-3. **The FinOS server** reads live from Actual, calculates everything in cents
+3. **The Fin OS server** reads live from Actual, calculates everything in cents
    and exposes a validated API contract. Writes pass through one queue: plan,
    log, write, read back, verify.
 4. **The app** displays and formats, but never calculates. Every response is
@@ -211,7 +211,7 @@ Fill in real values locally; `actual/.env` is ignored by Git. The demo needs no 
 | `FINOS_PSU_IP_ADDRESS` | no | fetched at container start | Public IP forwarded to banks that require `psu-ip-address`. |
 | `FINOS_NAAM` | no | — | First name for the dashboard greeting. |
 | `OPENROUTER_API_KEY` | no | — | Only for the optional AI review script `tools/jev_indelen.py`. |
-| `PORT`, `HOST` | no | `8080`, `0.0.0.0` | FinOS server listen address; set by the container defaults. |
+| `PORT`, `HOST` | no | `8080`, `0.0.0.0` | Fin OS server listen address; set by the container defaults. |
 | `FINOS_BRON` | no | `live` | Data source; `fixture` uses the offline fictional demo. The dev script passes `--fixture` explicitly. |
 | `FINOS_CONFIG_DIR`, `FINOS_AUDIT_DIR`, `FINOS_DATA_DIR` | no | `/config`, `/audit`, `/data` | Directories for configuration, chain output and app-owned data inside the container (set in `actual/docker-compose.yml`). |
 | `FINOS_VERVERS_SECONDEN` | no | `300` | How often the server reloads its snapshot from Actual. |
@@ -265,7 +265,7 @@ The suite covers 500+ server tests, 288 frontend unit and component tests, 265 P
 
 ## Security & privacy
 
-- FinOS runs on your own hardware. In the reference deployment no port is exposed to the public internet; access is through the local network or Tailscale.
+- Fin OS runs on your own hardware. In the reference deployment no port is exposed to the public internet; access is through the local network or Tailscale.
 - Write routes require JSON and a configured `Origin`; requests from other origins are rejected.
 - Amounts, account numbers, exports, databases, keys, private `config/` files and the change log are never committed. `tools/secretscan.py` checks the committed tree before commits and in CI, including real IBANs.
 - Logos and fonts are bundled in the app; using the app fetches nothing from third parties.
@@ -277,13 +277,13 @@ The suite covers 500+ server tests, 288 frontend unit and component tests, 265 P
 
 - Bank sync is tested in the reference deployment with ING payment accounts via Enable Banking and with PayPal. Other banks or providers supported by Enable Banking or Actual may work but are not verified here. Credit card spending comes from a CSV export (ING format).
 - Enable Banking consent expires every 90 days. Renewing it requires a manual bank login through `https://localhost:5006`, plus a browser or SSH tunnel to that address.
-- The production scripts target one always-on macOS host with Docker, `launchd` and optional Tailscale. FinOS is designed for one household and one currency; there is no multi-user support or double-entry bookkeeping.
+- The production scripts target one always-on macOS host with Docker, `launchd` and optional Tailscale. Fin OS is designed for one household and one currency; there is no multi-user support or double-entry bookkeeping.
 - Accounts without a bank-reported balance (credit cards via CSV, savings pots, manual accounts) cannot be reconciled against the bank and are labelled as such. Correctness depends on the bank data and on the one-time CSV history import.
 - The checks run against deterministic fixture data; they do not prove correctness for every bank export format.
 
 ## Roadmap
 
-FinOS is a single-maintainer project without a dated public roadmap. Planned work and bug reports are tracked in [GitHub Issues](https://github.com/Trilokx/fin-os-public/issues); no unreleased feature is promised in this README.
+Fin OS is a single-maintainer project without a dated public roadmap. Planned work and bug reports are tracked in [GitHub Issues](https://github.com/Trilokx/fin-os-public/issues); no unreleased feature is promised in this README.
 
 ## Contributing
 
@@ -319,7 +319,7 @@ Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, cod
 ```text
 app/
   shared/       the contract: zod schemas and types for server and frontend
-  server/       the FinOS server: domain rules, data sources, routes, write path
+  server/       the Fin OS server: domain rules, data sources, routes, write path
   frontend/     the app: screens, components, charts, design tokens
 actual/         Actual Budget compose file, nginx config and chain scripts
 mac/            start, deploy, chain and watchdog scripts for macOS; launchd setup
@@ -347,12 +347,12 @@ are covered step by step in [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
 ## License & credits
 
-FinOS is released under the [MIT License](LICENSE).
+Fin OS is released under the [MIT License](LICENSE).
 
 Third-party components, fonts, icons and bundled brand marks are listed in
 [NOTICE](NOTICE). Visual asset sources, licenses and rebuild instructions are in
 [docs/assets/README.md](docs/assets/README.md).
 
-FinOS builds on [Actual Budget](https://github.com/actualbudget/actual) (MIT).
+Fin OS builds on [Actual Budget](https://github.com/actualbudget/actual) (MIT).
 The Geist font is under the SIL Open Font License and category icons come from
 [Lucide](https://lucide.dev) (ISC). All product names, logos and brands are property of their respective owners. Use of these names, logos and brands does not imply endorsement.

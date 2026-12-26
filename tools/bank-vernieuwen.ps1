@@ -23,7 +23,7 @@
   Buiten het thuisnetwerk: het Tailscale-adres, bijvoorbeeld gebruiker@100.x.y.z.
 
 .PARAMETER Map
-  De FinOS-map op de server. Standaard ~/finos.
+  De Fin OS-map op de server. Standaard ~/finos.
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File tools\bank-vernieuwen.ps1
@@ -109,7 +109,7 @@ Actual is geopend in je browser (https://localhost:$Poort/bank-sync).
     Read-Host 'Druk op Enter om de tunnel te sluiten' | Out-Null
     exit 1
   }
-  Write-Host "`nKlaar. FinOS toont de nieuwe datum na de volgende keten (of: bash mac/finos.sh sync)." -ForegroundColor Green
+  Write-Host "`nKlaar. Fin OS toont de nieuwe datum na de volgende keten (of: bash mac/finos.sh sync)." -ForegroundColor Green
 }
 finally {
   if ($tunnel -and -not $tunnel.HasExited) { Stop-Process -Id $tunnel.Id -ErrorAction SilentlyContinue }

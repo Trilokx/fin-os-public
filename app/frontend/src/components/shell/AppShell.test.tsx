@@ -32,7 +32,7 @@ describe('menu', () => {
     const plannen = screen.getByRole('navigation', { name: 'Plannen' });
     await gebruiker.click(within(plannen).getByRole('link', { name: 'Doelen' }));
     expect(within(plannen).getByRole('link', { name: 'Doelen' })).toHaveAttribute('aria-current', 'page');
-    expect(document.title).toBe('Doelen · FinOS');
+    expect(document.title).toBe('Doelen · Fin OS');
     await waitFor(() => expect(document.getElementById('main')).toHaveFocus());
   });
 

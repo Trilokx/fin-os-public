@@ -66,7 +66,7 @@ def _check(_args) -> int:
 
 
 def bouw_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="finos", description="FinOS-werkboek - deterministische maandverwerking")
+    parser = argparse.ArgumentParser(prog="finos", description="Fin OS-werkboek - deterministische maandverwerking")
     sub = parser.add_subparsers(dest="commando", required=True)
     sub.add_parser("run", help="Verwerk de inputbestanden en bouw het werkboek")
     sub.add_parser("review", help="Toon regels zonder categorieregel")

@@ -16,7 +16,7 @@ Waarom de vervaldatum wordt afgeleid: Actual zet bij "Link bank account" zelf
 `valid_until = start-auth + 90 dagen` (DEFAULT_CONSENT_DAYS in de Enable Banking-service) en bewaart
 het sessie-ID nergens. Het koppelmoment staat wel in de CRDT-berichten (de wijziging van
 `accounts.account_id`). De start van de autorisatie ligt daarvoor; de momentopname van `voor` is
-een veilige ondergrens. Zonder momentopname telt een marge van een dag, zodat FinOS eerder
+een veilige ondergrens. Zonder momentopname telt een marge van een dag, zodat Fin OS eerder
 waarschuwt en nooit te laat.
 """
 

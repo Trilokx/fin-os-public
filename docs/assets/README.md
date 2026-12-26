@@ -22,7 +22,7 @@ No real accounts and no third-party logos are shown.
 | `phone-light.png` | 780×1688 | Mobile dashboard, light theme | Illustrative mockup | Creative Studio, rendered from `src/html/phone-light.html` via `src/build.py` | Same as repository | None |
 | `phone-dark.png` | 780×1688 | Mobile dashboard, dark theme | Illustrative mockup | Creative Studio, rendered from `src/html/phone-dark.html` via `src/build.py` | Same as repository | None |
 | `social-preview.png` | 1280×640 | Repository social preview | Illustrative mockup | Creative Studio, rendered from `src/html/social-preview.html` via `src/build.py` | Same as repository | None |
-| `src/` | — | Generator (`build.py`), HTML/CSS/SVG mockup sources (`html/`), Geist font (`fonts/`) and brand source files (`brand/`) | Source files | Creative Studio / FinOS maintainers | Same as repository; Geist font under SIL OFL 1.1 (`src/fonts/LICENSE-Geist.txt`) | None |
+| `src/` | — | Generator (`build.py`), HTML/CSS/SVG mockup sources (`html/`), Geist font (`fonts/`) and brand source files (`brand/`) | Source files | Creative Studio / Fin OS maintainers | Same as repository; Geist font under SIL OFL 1.1 (`src/fonts/LICENSE-Geist.txt`) | None |
 
 All mockups use fictional demo data only. The `social-preview.png` is intended
 for the repository's GitHub social preview setting; the other images are
@@ -30,12 +30,12 @@ referenced from the README or product documentation.
 
 ## Brand attribution
 
-- **FinOS mark:** `src/brand/favicon.svg` and `src/brand/icon-512.png` are the
-  existing FinOS project mark from `app/frontend/public/`; the in-app logo uses
+- **Fin OS mark:** `src/brand/favicon.svg` and `src/brand/icon-512.png` are the
+  existing Fin OS project mark from `app/frontend/public/`; the in-app logo uses
   the same geometry as inline SVG.
 - **Typeface:** Geist (SIL Open Font License 1.1; license text in
   `src/fonts/LICENSE-Geist.txt`).
-- **Layout and visual identity:** follow the existing FinOS app design tokens.
+- **Layout and visual identity:** follow the existing Fin OS app design tokens.
   No company logos or endorsements are shown.
 
 ## Rebuilding

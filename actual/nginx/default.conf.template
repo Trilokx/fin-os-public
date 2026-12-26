@@ -34,7 +34,7 @@ server {
   }
 }
 
-# FinOS-app: eigen oorsprong (poort 5010), zodat de service worker van
+# Fin OS-app: eigen oorsprong (poort 5010), zodat de service worker van
 # Actual op 5006 deze pagina's niet onderschept. De app (React, app/frontend,
 # gebouwd naar app/frontend/dist) staat op de hoofdmap; de cijfers komen live
 # van de app-server via /api/.

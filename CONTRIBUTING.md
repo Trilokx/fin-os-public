@@ -1,6 +1,6 @@
-# Contributing to FinOS
+# Contributing to Fin OS
 
-Thanks for your interest in FinOS. This guide keeps contributions smooth for everyone.
+Thanks for your interest in Fin OS. This guide keeps contributions smooth for everyone.
 
 ## Ways to contribute
 

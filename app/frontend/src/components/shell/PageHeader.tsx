@@ -80,7 +80,7 @@ interface Props {
 /** De kop van elk scherm: titel en ondertitel links, zoeken, meldingen en weergave rechts. */
 export function PageHeader({ naam, titel, sub }: Props) {
   useEffect(() => {
-    document.title = naam === 'Dashboard' ? 'FinOS' : `${naam} · FinOS`;
+    document.title = naam === 'Dashboard' ? 'Fin OS' : `${naam} · Fin OS`;
   }, [naam]);
 
   return (

@@ -113,7 +113,7 @@ export function Sidebar() {
       )}
     >
       <div className="flex min-h-0 flex-1 flex-col telefoon:hidden">
-        <Link to="/" aria-label="FinOS, naar het dashboard" className="px-3 pb-[26px]">
+        <Link to="/" aria-label="Fin OS, naar het dashboard" className="px-3 pb-[26px]">
           <Logo />
         </Link>
         <nav aria-label="Overzicht" className="flex flex-col gap-0.5">

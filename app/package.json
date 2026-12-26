@@ -2,7 +2,7 @@
   "name": "financieel-os-app",
   "private": true,
   "type": "module",
-  "description": "FinOS: de app (frontend, server en gedeelde schema's). Zie docs/DEVELOPMENT.md.",
+  "description": "Fin OS: de app (frontend, server en gedeelde schema's). Zie docs/DEVELOPMENT.md.",
   "workspaces": [
     "shared",
     "server",

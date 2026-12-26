@@ -194,7 +194,7 @@ test.describe('toegankelijkheid', () => {
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Ga naar de inhoud' })).toBeFocused();
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('link', { name: 'FinOS, naar het dashboard' })).toBeFocused();
+    await expect(page.getByRole('link', { name: 'Fin OS, naar het dashboard' })).toBeFocused();
     const uitlijning = await page.evaluate(() => getComputedStyle(document.activeElement as Element).outlineStyle);
     expect(uitlijning).toBe('solid');
   });

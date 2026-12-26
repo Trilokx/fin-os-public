@@ -95,7 +95,7 @@ describe('Doelen', () => {
     expect(within(laptop).getByText(/Geen rekening gekoppeld/)).toBeInTheDocument();
     expect(within(laptop).queryByRole('progressbar')).not.toBeInTheDocument();
     expect(screen.getByText(/oude doelenlijst/)).toBeInTheDocument();
-    expect(document.title).toBe('Doelen · FinOS');
+    expect(document.title).toBe('Doelen · Fin OS');
   });
 
   it('voegt een doel toe op een vrije rekening en controleert de invoer', async () => {

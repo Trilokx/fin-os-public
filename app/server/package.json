@@ -2,7 +2,7 @@
   "name": "@finos/server",
   "private": true,
   "type": "module",
-  "description": "Achterkant van de FinOS-app: leest live uit Actual, rekent, en levert getypeerde API-routes.",
+  "description": "Achterkant van de Fin OS-app: leest live uit Actual, rekent, en levert getypeerde API-routes.",
   "scripts": {
     "dev": "tsx watch src/main.ts --fixture",
     "dev:live": "tsx watch src/main.ts",

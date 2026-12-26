@@ -10,7 +10,7 @@ by this showcase.
 
 ## Summary
 
-| Source | Route | Coverage | In FinOS |
+| Source | Route | Coverage | In Fin OS |
 |---|---|---|---|
 | Payment accounts (PSD2 bank) | Enable Banking (PSD2) | last 90 days, 4× per day | automatic |
 | Older bank history | CSV export | as far back as the bank provides | imported once |
@@ -27,7 +27,7 @@ Older history therefore comes once from a CSV export
 (`actual/importeer_historie.mjs`).
 
 **Consent.** Authorisation expires after 90 days (Actual records that; some banks
-allow up to 180). Actual does not store Enable Banking's session id; FinOS
+allow up to 180). Actual does not store Enable Banking's session id; Fin OS
 derives the expiry after re-linking from the link time (`tools/bankkoppeling.py`,
 via `mac/finos.sh bankkoppeling`) and warns from 14 days before. Re-linking gives
 each account a new `account_id`. Renewal is documented in
@@ -45,7 +45,7 @@ amount; that is a general PSD2 limitation.
 or uses `FINOS_PSU_IP_ADDRESS`.
 
 **Bank balance.** Actual stores the balance reported by the bank on every sync.
-FinOS compares it with the sum of transactions: per account it shows whether the
+Fin OS compares it with the sum of transactions: per account it shows whether the
 numbers match to the cent.
 
 ## Savings accounts
@@ -82,7 +82,7 @@ PayPal is a full provider in Enable Banking and is linked like a bank. Its
 balance is usually zero: PayPal is the payment route, funding runs through the
 bank.
 
-FinOS uses PayPal as a source for merchant names. A bank debit “PayPal Europe” is
+Fin OS uses PayPal as a source for merchant names. A bank debit “PayPal Europe” is
 matched to the PayPal transaction with the same amount within a seven-day
 window, using a mutual-best-candidate algorithm (`domein/koppelen.ts`). Doubts
 are not linked; the detail panel explains why a name is what it is. The bank
@@ -101,7 +101,7 @@ intact). Contributions are visible through the debit on the payment account; the
 value comes from the provider.
 
 Loans with a fixed repayment (such as a student loan or personal loan) are
-estimated by FinOS from the last known balance and the repayments; the account
+estimated by Fin OS from the last known balance and the repayments; the account
 is shown as estimated in the app.
 
 ## Sources

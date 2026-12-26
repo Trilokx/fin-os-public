@@ -37,7 +37,7 @@ def verwerk(bronnen=None, publiceren=True) -> dict:
     potten = engine.pot_overzicht(potten_config, positie)
 
     result = {
-        'werkboek': config.OUTPUT_DIR / 'Financieel-OS.xlsx',
+        'werkboek': config.OUTPUT_DIR / 'Fin OS.xlsx',
         'grootboek': grootboek, 'maand': maand, 'categorie_tabel': categorie_tabel,
         'controle': controle, 'onbekend': onbekend, 'aandacht': aandacht, 'positie': positie,
     }
@@ -50,7 +50,7 @@ def verwerk(bronnen=None, publiceren=True) -> dict:
     uit = config.OUTPUT_DIR
     uit.mkdir(parents=True, exist_ok=True)
     werkboek_pad = workbook.bouw_werkboek(
-        uit / "Financieel-OS.xlsx",
+        uit / "Fin OS.xlsx",
         grootboek,
         maand,
         categorie_tabel,

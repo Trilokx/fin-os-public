@@ -34,7 +34,7 @@ describe('Kasstroom', () => {
     expect(within(kaart).getByText('34,5%')).toBeInTheDocument();
     expect(within(kaart).getByText(/1 volledige maand/)).toBeInTheDocument();
     expect(within(kaart).getByText(/1 transactie telt hier nog niet mee/)).toBeInTheDocument();
-    expect(document.title).toBe('Kasstroom · FinOS');
+    expect(document.title).toBe('Kasstroom · Fin OS');
   });
 
   it('klikt door van een categorie naar precies die transacties', async () => {

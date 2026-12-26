@@ -1,12 +1,12 @@
 # Code of Conduct
 
-FinOS follows the spirit of the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+Fin OS follows the spirit of the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 
 ## Our pledge
 
 We are committed to making participation in this project a harassment-free
 experience for everyone, regardless of background, identity or experience. We
-welcome contributions that improve FinOS and treat each other with respect.
+welcome contributions that improve Fin OS and treat each other with respect.
 
 ## Expected behaviour
 
@@ -25,7 +25,7 @@ are not acceptable.
 ## Scope
 
 This code applies to all project spaces, including issues, pull requests,
-discussions and any other channel where someone represents FinOS. It also
+discussions and any other channel where someone represents Fin OS. It also
 applies when an individual is officially representing the project elsewhere.
 
 ## Reporting and enforcement

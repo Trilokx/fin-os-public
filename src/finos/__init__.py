@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""FinOS-werkboek - deterministische verwerking van ING-exports naar een werkboek.
+"""Fin OS-werkboek - deterministische verwerking van ING-exports naar een werkboek.
 
 De pijplijn is bewust LLM-vrij: bedragen, categorieen, interne overboekingen en
 datakwaliteitscontroles komen volledig uit code en configuratie. Een LLM is

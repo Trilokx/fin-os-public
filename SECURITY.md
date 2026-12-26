@@ -28,6 +28,6 @@ the server and the frontend. Out of scope: third-party services and dependencies
 (report those upstream), and vulnerabilities caused by a private deployment's
 configuration, network exposure or credentials.
 
-FinOS is designed to run on a private network. Do not expose Actual, the FinOS
+Fin OS is designed to run on a private network. Do not expose Actual, the Fin OS
 server or `nginx` directly to the public internet; see
 [docs/OPERATIONS.md](docs/OPERATIONS.md).
