@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FinOS showcase assets: generates HTML mockups (fictional demo data) into src/html/
+"""Fin OS showcase assets: generates HTML mockups (fictional demo data) into src/html/
 and renders them with headless Chrome into ../*.png.  Run: python3 build.py"""
 import os, math, subprocess, sys, html as H
 
@@ -155,7 +155,7 @@ def sidebar(active, dark):
         k, label = n
         b = '<span class="badge">3</span>' if label == "Review" else ""
         items += f'<a class="{"on" if label==active else ""}">{ic(k,19)}<span>{label}</span>{b}</a>'
-    return (f'<aside class="side"><div class="brand">{logo(36,dark)}FinOS</div><nav class="nav">{items}</nav><div class="sp"></div>'
+    return (f'<aside class="side"><div class="brand">{logo(36,dark)}Fin OS</div><nav class="nav">{items}</nav><div class="sp"></div>'
             f'<div class="status"><span class="dot"></span><div><b>Attention needed</b>Synced today 04:15</div></div>'
             f'<div class="nav"><a>{ic("settings",19)}<span>Settings</span></a></div></aside>')
 
@@ -451,7 +451,7 @@ def accounts(dark):
   <div class="card" style="height:300px"><div class="ct">Net worth</div><div class="bignum" style="font-size:50px;margin-top:16px">{big(NET)}</div>
    <div style="display:grid;gap:10px;margin-top:22px;font-size:14.5px"><div class="row" style="justify-content:space-between"><span style="color:var(--ink2)">Assets</span><b class="tab">{money(ASSETS)}</b></div><div class="row" style="justify-content:space-between"><span style="color:var(--ink2)">Debt</span><b class="tab">{money(-DEBT)}</b></div></div>
    <div class="bar" style="margin-top:20px;height:10px"><i style="width:{ASSETS/(ASSETS+DEBT)*100:.0f}%;background:var(--blue)"></i><i style="width:{DEBT/(ASSETS+DEBT)*100:.0f}%;background:var(--gray2)"></i></div></div>
-  <div class="card" style="height:340px"><div class="ct">Daily reconciliation</div><div class="cs">FinOS recalculates every balance and compares it with what the bank reports.</div>
+  <div class="card" style="height:340px"><div class="ct">Daily reconciliation</div><div class="cs">Fin OS recalculates every balance and compares it with what the bank reports.</div>
    <div style="display:grid;gap:14px;margin-top:20px;font-size:14.5px">
     <div class="row" style="gap:12px"><span class="chip" style="background:var(--pos-bg);color:var(--pos);padding:6px 8px">{ic('check',15,2.4)}</span><span>5 of 6 accounts match to the cent</span></div>
     <div class="row" style="gap:12px"><span class="chip" style="background:var(--warn-bg);color:var(--warn);padding:6px 8px">{ic('info',15,2.2)}</span><span>Car Loan: statement due, check scheduled</span></div>
@@ -478,7 +478,7 @@ def phone(dark):
     tabs = [("dashboard", "Dashboard", True), ("bank", "Accounts", False), ("swap", "Transactions", False), ("wallet", "Budget", False), ("more", "More", False)]
     tb = "".join(f'<div class="{"on" if o else ""}">{ic(k,23)}{l}</div>' for k, l, o in tabs)
     inv, sav, chk = INVEST / ASSETS * 100, (SAV1 + SAV2) / ASSETS * 100, CHECKING / ASSETS * 100
-    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>FinOS phone</title><style>{CSS}{PHONE_CSS}html,body{{width:390px;height:844px}}</style></head><body class="{th}"><div class="pw"><div class="in">'
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Fin OS phone</title><style>{CSS}{PHONE_CSS}html,body{{width:390px;height:844px}}</style></head><body class="{th}"><div class="pw"><div class="in">'
             f'<h1>Good morning, {USER}</h1><div class="sub">Sunday, October 4 · this is where your money stands</div>'
             f'<div class="row" style="gap:8px;margin:18px 0 16px"><div class="search">{ic("search",17)}Search</div><div class="ib">{ic("bell",18)}<i></i></div><div class="ib">{ic("eye",18)}</div><div class="ib">{ic("sun" if dark else "moon",18)}</div></div>'
             f'<div class="card"><div class="ct">On your accounts</div><div class="row" style="gap:8px;margin:12px 0 4px"><div class="pills"><span>1M</span><span class="on">3M</span><span>6M</span><span>1Y</span></div><div class="sq">{ic("filter",16)}</div></div>'
@@ -503,7 +503,7 @@ body{{color:#f5f1e8;position:relative;overflow:hidden;background:radial-gradient
 .shot img{{width:100%;display:block}}
 .fade{{position:absolute;inset:0;background:linear-gradient(90deg,#100f0c 0,transparent 8%,transparent 92%,#100f0c 100%),linear-gradient(0deg,#100f0c 0,transparent 25%)}}
 </style></head><body><div class="grid"></div>
-<div class="l"><div class="row" style="gap:16px">{logo(68,True)}<span style="font-size:42px;font-weight:620;letter-spacing:-.03em">FinOS</span></div>
+<div class="l"><div class="row" style="gap:16px">{logo(68,True)}<span style="font-size:42px;font-weight:620;letter-spacing:-.03em">Fin OS</span></div>
 <h2>Personal finances,<br>accurate down to <em>the cent.</em></h2>
 <p>Bank sync, smart categorization and a daily reconciliation that checks every number.</p>
 <div class="pl"><span>Bank sync 4× a day</span><span>Daily reconciliation</span><span>Fully private</span></div></div>
@@ -522,7 +522,7 @@ body{{position:relative;overflow:hidden;background:radial-gradient(900px 600px a
 .s2 img{{width:100%;display:block}}
 .foot{{position:absolute;left:72px;bottom:56px;font-size:16px;color:#6f695f;font-weight:550}}
 </style></head><body>
-<div class="l"><div class="row" style="gap:14px"><img src="../brand/icon-512.png" width="60" height="60" style="border-radius:16px"><span style="font-size:38px;font-weight:620;letter-spacing:-.03em">FinOS</span></div>
+<div class="l"><div class="row" style="gap:14px"><img src="../brand/icon-512.png" width="60" height="60" style="border-radius:16px"><span style="font-size:38px;font-weight:620;letter-spacing:-.03em">Fin OS</span></div>
 <h2>Accurate<br>down to <em>the cent.</em></h2><p>Self-hosted personal finance with a daily reconciliation.</p></div>
 <div class="s1"><img src="../../_tmp/dashboard-light.png"></div><div class="s2"><img src="../../_tmp/dashboard-dark.png"></div>
 <div class="foot">Illustrative mockup · fictional demo data</div></body></html>"""

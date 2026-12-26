@@ -20,7 +20,7 @@ describe('Rekeningen', () => {
     const schulden = screen.getByRole('region', { name: 'Leningen & kaarten' });
     expect(within(schulden).getAllByText('−€ 4.000,00')).toHaveLength(2);
     expect(screen.getByRole('heading', { level: 1, name: 'Rekeningen' })).toBeInTheDocument();
-    expect(document.title).toBe('Rekeningen · FinOS');
+    expect(document.title).toBe('Rekeningen · Fin OS');
   });
 
   it('vertelt bij elke rekening wanneer er voor het laatst geboekt is, en dat pensioen buiten budget staat', async () => {
@@ -181,7 +181,7 @@ describe('Rekening', () => {
     expect(within(lijst).getByText('Albert Heijn')).toBeInTheDocument();
     // Op de pagina van de rekening is de rekeningnaam in elke regel overbodig.
     expect(within(lijst).queryByText('Hoofdrekening')).not.toBeInTheDocument();
-    expect(document.title).toBe('Hoofdrekening · FinOS');
+    expect(document.title).toBe('Hoofdrekening · Fin OS');
   });
 
   it('vraagt alleen de transacties van deze rekening', async () => {

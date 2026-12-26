@@ -19,7 +19,7 @@ describe('Transacties', () => {
     // De dag van "vandaag" komt van de server, niet van de klok van de browser.
     expect(within(lijst).getByText('Vandaag')).toBeInTheDocument();
     expect(within(lijst).getByText('Gisteren')).toBeInTheDocument();
-    expect(document.title).toBe('Transacties · FinOS');
+    expect(document.title).toBe('Transacties · Fin OS');
   });
 
   it('zegt hoeveel transacties er zijn en wat er binnenkomt en uitgaat', async () => {

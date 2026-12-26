@@ -1,4 +1,4 @@
-# Achterkant van de FinOS-app. Bouwen vanuit de repository-root:
+# Achterkant van de Fin OS-app. Bouwen vanuit de repository-root:
 #   DOCKER_BUILDKIT=0 docker compose -f actual/docker-compose.yml build app_server
 # (de klassieke builder werkt ook waar buildx ontbreekt.)
 #

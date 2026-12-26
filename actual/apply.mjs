@@ -1,5 +1,5 @@
 /**
- * Zet de FinOS-structuur in Actual.
+ * Zet de Fin OS-structuur in Actual.
  *
  * Wat dit script doet:
  *  1. standaard-categorieen opruimen die je niet gebruikt;

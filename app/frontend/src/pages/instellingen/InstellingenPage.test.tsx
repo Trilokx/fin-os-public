@@ -49,7 +49,7 @@ describe('Instellingen', () => {
     const bank = screen.getByRole('region', { name: 'Bankkoppelingen' });
     expect(within(bank).getByText('ING (2 rekeningen)')).toBeInTheDocument();
     expect(within(bank).getByText('Opnieuw koppelen')).toBeInTheDocument();
-    expect(document.title).toBe('Instellingen · FinOS');
+    expect(document.title).toBe('Instellingen · Fin OS');
   });
 
   it('wisselt thema en bedragen verbergen, en ververst op verzoek', async () => {

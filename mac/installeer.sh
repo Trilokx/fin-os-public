@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Set up FinOS on the macOS host: Python environment, Node dependencies and launchd tasks.
+# Set up Fin OS on the macOS host: Python environment, Node dependencies and launchd tasks.
 #
 #   mac/installeer.sh             alles klaarzetten; de taken worden NIET geactiveerd
 #   mac/installeer.sh --activeer  de taken activeren: starten bij aanmelden, bewaking elke

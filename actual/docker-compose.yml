@@ -27,7 +27,7 @@ services:
     container_name: finos-actual-proxy
     ports:
       - "127.0.0.1:5006:5006"
-      # FinOS-app (alleen lokaal bereikbaar)
+      # Fin OS-app (alleen lokaal bereikbaar)
       - "127.0.0.1:5010:5010"
     environment:
       PSU_IP_ADDRESS: ${FINOS_PSU_IP_ADDRESS:?FINOS_PSU_IP_ADDRESS is required}
@@ -42,7 +42,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
-  # Achterkant van de FinOS-app (https://localhost:5010/api/).
+  # Achterkant van de Fin OS-app (https://localhost:5010/api/).
   # Leest en schrijft Actual via de officiele API; niet van buiten bereikbaar,
   # alleen via nginx.
   app_server:

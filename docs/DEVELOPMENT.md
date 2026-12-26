@@ -1,6 +1,6 @@
 # Development
 
-How to build and test FinOS, the API, and the rules for code. How it fits
+How to build and test Fin OS, the API, and the rules for code. How it fits
 together is in [ARCHITECTURE.md](ARCHITECTURE.md); deploying and operations in
 [OPERATIONS.md](OPERATIONS.md).
 

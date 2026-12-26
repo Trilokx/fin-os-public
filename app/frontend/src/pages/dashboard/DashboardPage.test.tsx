@@ -33,7 +33,7 @@ describe('Dashboard', () => {
     expect(screen.getByText('Cijfers laden…')).toBeInTheDocument();
     expect(await screen.findByText('€ 3.990,00')).toBeInTheDocument();
     expect(screen.queryByText('Cijfers laden…')).not.toBeInTheDocument();
-    expect(document.title).toBe('FinOS');
+    expect(document.title).toBe('Fin OS');
   });
 
   it('begroet met de naam en toont de dag van vandaag', async () => {

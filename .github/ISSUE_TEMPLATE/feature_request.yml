@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the idea. FinOS is intentionally a focused, single-household
+        Thanks for the idea. Fin OS is intentionally a focused, single-household
         app; explain the problem first and keep it free of personal financial data.
   - type: textarea
     id: problem
@@ -20,7 +20,7 @@ body:
     id: proposal
     attributes:
       label: Proposed solution
-      description: What should FinOS do instead? Mention alternatives you considered.
+      description: What should Fin OS do instead? Mention alternatives you considered.
     validations:
       required: true
   - type: textarea

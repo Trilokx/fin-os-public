@@ -227,7 +227,7 @@ def test_publicatie_bewaart_vorig_werkboek_bij_saldobreuk(tmp_path, monkeypatch)
     bron = export(tmp_path, [row('20270103', saldo='70,00'), row()])
     monkeypatch.setattr(config, 'OUTPUT_DIR', tmp_path / 'output')
     config.OUTPUT_DIR.mkdir()
-    pad = config.OUTPUT_DIR / 'Financieel-OS.xlsx'
+    pad = config.OUTPUT_DIR / 'Fin OS.xlsx'
     pad.write_bytes(b'vorige versie')
     with pytest.raises(ValueError, match='Publicatie gestopt'):
         run.verwerk([bron])

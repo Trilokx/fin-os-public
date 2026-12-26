@@ -98,7 +98,7 @@ describe('Regels', () => {
     await gebruiker.click(within(kaart).getByRole('radio', { name: 'Alle' }));
     await gebruiker.type(within(kaart).getByRole('searchbox', { name: 'Zoek in regels' }), 'huur');
     expect(within(kaart).getAllByRole('listitem')).toHaveLength(1);
-    expect(document.title).toBe('Regels · FinOS');
+    expect(document.title).toBe('Regels · Fin OS');
   });
 
   it('past een regel aan na een proef, en biedt ongedaan maken aan', async () => {

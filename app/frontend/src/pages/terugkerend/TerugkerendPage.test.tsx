@@ -137,7 +137,7 @@ describe('Terugkerend', () => {
     expect(within(lijst).getByText('Verwacht, niet gezien')).toBeInTheDocument();
     expect(within(lijst).getByText(/Duurder sinds 8 sep: van/)).toBeInTheDocument();
     expect(within(lijst).getByText(/elke maand rond de 27e · volgende 27 okt · Verzekering/)).toBeInTheDocument();
-    expect(document.title).toBe('Terugkerend · FinOS');
+    expect(document.title).toBe('Terugkerend · Fin OS');
   });
 
   it('filtert op abonnementen en inkomsten', async () => {

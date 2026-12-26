@@ -45,7 +45,7 @@ def windows_melding(tekst: str) -> None:
         "[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null;"
         "$x = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02);"
         "$t = $x.GetElementsByTagName('text');"
-        "$t.Item(0).AppendChild($x.CreateTextNode('Financieel OS: bankkoppeling')) | Out-Null;"
+        "$t.Item(0).AppendChild($x.CreateTextNode('Fin OS: bankkoppeling')) | Out-Null;"
         f"$t.Item(1).AppendChild($x.CreateTextNode('{veilig}')) | Out-Null;"
         "$n = [Windows.UI.Notifications.ToastNotification]::new($x);"
         "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier("

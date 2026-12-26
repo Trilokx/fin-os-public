@@ -116,7 +116,7 @@ describe('Budget', () => {
     expect(within(plan).getByText('Ruimte')).toBeInTheDocument();
     expect(within(plan).getByText(/In Actual verandert niets/)).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Vaste lasten' })).toBeInTheDocument();
-    expect(document.title).toBe('Budget · FinOS');
+    expect(document.title).toBe('Budget · Fin OS');
   });
 
   it('bewaart een eigen bedrag en een andere laag in het concept, en zet alles terug', async () => {

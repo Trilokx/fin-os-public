@@ -1,11 +1,11 @@
 # Third-party notices
 
-FinOS builds on and bundles work by other projects. This file records the
+Fin OS builds on and bundles work by other projects. This file records the
 components and attribution included in this repository.
 
 ## Actual Budget
 
-FinOS integrates with and includes a small frontend patch for
+Fin OS integrates with and includes a small frontend patch for
 [Actual Budget](https://github.com/actualbudget/actual), pinned in
 `actual-upstream.lock.json` (Actual 26.9.0, commit
 `59fe126f637d858c061e1eeedbef5436c8f2225a`). Actual Budget is distributed under
@@ -29,7 +29,7 @@ The merchant and bank logos in `app/frontend/public/logos/` are trademarks of
 their respective owners. They are bundled only to make demo transactions
 recognisable and are not intended to suggest affiliation with, sponsorship by,
 or endorsement by those organisations. No ownership of these marks is claimed.
-The FinOS project mark (`app/frontend/public/favicon.svg` and the app icon PNGs)
+The Fin OS project mark (`app/frontend/public/favicon.svg` and the app icon PNGs)
 is original artwork for this project.
 
 ## Other dependencies

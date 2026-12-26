@@ -80,7 +80,7 @@ describe('Rapporten', () => {
       within(kaart).getByRole('link', { name: /^Vaste lasten: .*, 81%\. Toon de transacties$/ }),
     ).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Uitgaven per groep' })).toBeInTheDocument();
-    expect(document.title).toBe('Rapporten · FinOS');
+    expect(document.title).toBe('Rapporten · Fin OS');
   });
 
   it('klikt van een groep door naar de transacties van alle categorieën in die groep', async () => {

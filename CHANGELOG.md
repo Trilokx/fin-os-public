@@ -2,6 +2,12 @@
 
 Notable changes by release. Dates are the day of deployment.
 
+## 2026-12-26 — Name: Fin OS
+
+- The product name is now written "Fin OS" everywhere it is shown (app, tab title, PWA name, docs,
+  mockups). The workbook is now `Fin OS.xlsx`. Package names, containers, ports, environment variables and
+  the repository name are unchanged.
+
 ## Unreleased — Showcase refresh
 
 - README refreshed with a light/dark hero layout, live badges, quick links,

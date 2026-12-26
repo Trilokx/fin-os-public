@@ -1,7 +1,7 @@
 # Operations
 
-Everything needed to run FinOS in production: installing, deploying, rolling
-back, backups and bank consent. FinOS runs on one always-on host (the reference
+Everything needed to run Fin OS in production: installing, deploying, rolling
+back, backups and bank consent. Fin OS runs on one always-on host (the reference
 setup is a macOS server with Docker and launchd). Development and tests happen
 elsewhere, using the demo.
 
@@ -16,7 +16,7 @@ elsewhere, using the demo.
 | App | `https://localhost:5010` on the host; via Tailscale `https://<server>.<tailnet>.ts.net/` |
 | Actual | `https://localhost:5006`; via Tailscale on port `8443` |
 | Configuration | `actual/.env` (keys), `config/` (own data), both outside Git |
-| Accounting data | `actual/actual-data/` (Actual), `actual/app-data/` (FinOS) |
+| Accounting data | `actual/actual-data/` (Actual), `actual/app-data/` (Fin OS) |
 | Logs | `_audit/mac-keten.log`, `_audit/keten-fouten.log`, `_audit/launchd-*.log` |
 | Schedule | launchd: `nl.finos.start`, `nl.finos.bewaak` (every 5 min), `nl.finos.sync` (07, 12, 17, 22) |
 
@@ -107,7 +107,7 @@ somewhere else**: without that key no off-site backup can be opened.
 ## Renewing bank consent
 
 Consent for bank and PayPal connections through Enable Banking expires after 90
-days. FinOS warns from 14 days before (Dashboard, Data health). Renewal takes
+days. Fin OS warns from 14 days before (Dashboard, Data health). Renewal takes
 about fifteen minutes: you log in to the bank yourself; the checks around it are
 scripted. You are responsible for completing the bank's login and confirmation;
 never store or ask for bank credentials in a script or agent.
@@ -156,7 +156,7 @@ expiry date.
 `tools/eb_verval.py` stops working after re-linking. `bankkoppeling.py` derives
 the date: Actual requests consent for 90 days from *Link bank account*, and the
 link time is in the CRDT messages. The snapshot (or without a snapshot: the link
-time minus one day) is the safe lower bound, so FinOS warns early and never late.
+time minus one day) is the safe lower bound, so Fin OS warns early and never late.
 
 **Without a tunnel (optional, untested).** If you add
 `https://<server>.<tailnet>.ts.net:8443/enablebanking/auth_callback` as an extra

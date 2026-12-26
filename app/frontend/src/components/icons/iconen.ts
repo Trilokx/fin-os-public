@@ -1,5 +1,5 @@
 /**
- * De icoonset van FinOS: eigen, ranke lijniconen (1,7 px) op een raster
+ * De icoonset van Fin OS: eigen, ranke lijniconen (1,7 px) op een raster
  * van 24. Elk icoon is een lijst van basisvormen; `Icon` tekent ze.
  */
 export interface Vorm {

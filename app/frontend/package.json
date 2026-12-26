@@ -2,7 +2,7 @@
   "name": "@finos/frontend",
   "private": true,
   "type": "module",
-  "description": "De FinOS-app in de browser: React, TypeScript en Vite. Rekent niets zelf; alle cijfers komen van de server.",
+  "description": "De Fin OS-app in de browser: React, TypeScript en Vite. Rekent niets zelf; alle cijfers komen van de server.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

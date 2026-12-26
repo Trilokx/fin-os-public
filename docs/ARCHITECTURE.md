@@ -1,6 +1,6 @@
 # Architecture
 
-How FinOS is put together, why, and which decisions sit behind it.
+How Fin OS is put together, why, and which decisions sit behind it.
 
 ## Overview
 
@@ -10,14 +10,14 @@ flowchart TB
     eb["Enable Banking (PSD2)<br/>bank and PayPal"]
   end
   subgraph host["Your own host (Docker, e.g. macOS server)"]
-    proxy["nginx (TLS)<br/>:5006 Actual · :5010 FinOS"]
+    proxy["nginx (TLS)<br/>:5006 Actual · :5010 Fin OS"]
     actual[("actual-server<br/>the accounting source")]
     app["finos-app-server<br/>Fastify, Node 22"]
     appdata[("app-data<br/>change log, goals, judgments")]
     chain["mac/finos.sh sync<br/>launchd: 07, 12, 17, 22"]
     check["tools/overzicht_controle.py"]
   end
-  browser["FinOS app (React, PWA)"]
+  browser["Fin OS app (React, PWA)"]
 
   eb --> actual
   chain --> actual
@@ -33,9 +33,9 @@ flowchart TB
 | Component | Role |
 |---|---|
 | **Actual Budget** | Accounting source: accounts, transactions, categories, rules, budgets, recurring items. Bank sync via Enable Banking. Pinned to an image digest. |
-| **FinOS server** (`app/server`) | Reads live from Actual through `@actual-app/api`, calculates everything and serves a validated API. It is the app's only write path into Actual. |
+| **Fin OS server** (`app/server`) | Reads live from Actual through `@actual-app/api`, calculates everything and serves a validated API. It is the app's only write path into Actual. |
 | **Contract** (`app/shared`) | zod schemas and types. The server validates every response before sending; the frontend validates it again on receipt. |
-| **FinOS app** (`app/frontend`) | React 19. Displays and formats; does not calculate. Installable as a PWA. |
+| **Fin OS app** (`app/frontend`) | React 19. Displays and formats; does not calculate. Installable as a PWA. |
 | **nginx** | TLS for both services, serves the built app and forwards `/api` to the server. |
 | **The chain** (`mac/finos.sh`) | Bank sync, transfer and savings-pot linking, export, workbook, backup, checks and notifications. |
 | **The independent check** (`tools/`) | Recalculates alongside the app, Actual and the bank, and reports differences. |
@@ -137,7 +137,7 @@ minutes).
 
 | Decision | Why |
 |---|---|
-| Actual remains the accounting source | Mature bank sync, rules and budgets; FinOS adds to it instead of replacing it. |
+| Actual remains the accounting source | Mature bank sync, rules and budgets; Fin OS adds to it instead of replacing it. |
 | Flexible budget (fixed, non-monthly, flexible) on Actual's *tracking* budget | Strict envelope budgeting rolled deficits forward and made the budget unreliable. |
 | `#eenmalig` (one-off) excluded from averages | A move or trip should not skew the proposal; actual totals remain unchanged. |
 | `#nietmeetellen` (do not count) removes a transaction from income and expenses | For money that is not income or expense, such as a reimbursement between people. |
